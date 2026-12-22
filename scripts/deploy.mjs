@@ -3,7 +3,7 @@
 import { execSync } from "node:child_process";
 import { rmSync } from "node:fs";
 
-const repo = "https://github.com/diaa-altereh/diaa-altereh.github.io.git";
+const repo = process.argv[2] ?? "https://github.com/diaa-altereh/diaa-altereh.github.io.git";
 const run = (cmd, cwd = ".") => execSync(cmd, { cwd, stdio: "inherit" });
 const read = (cmd) => execSync(cmd).toString().trim();
 
